@@ -1,0 +1,244 @@
+/* src/styles/leadership.css */
+.leadership { padding: 22px 16px 36px; background:#fff; }
+.leadership-container { max-width: 1200px; margin: 0 auto; }
+
+.leadership-title {
+  margin: 0 0 10px;
+  text-align: center;
+  font-size: clamp(26px, 4vw, 42px);
+  font-weight: 900;
+  color: #0b1426;
+}
+
+.leadership-intro {
+  margin: 0 auto 22px;
+  max-width: 980px;
+  text-align: center;
+  color: #2a3a52;
+  font-size: 14.5px;
+  line-height: 1.8;
+}
+
+/* Cards layout */
+.leader-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+/* Card */
+.leader-card {
+  background: linear-gradient(180deg, #f5f9ff 0%, #e2effd 100%);
+  border-radius: 12px;
+  border: 1px solid #000000;
+  padding: 16px 18px 18px;
+  box-shadow: 0 8px 22px rgba(15, 35, 85, .10);
+}
+
+/* Photo */
+.leader-photo-wrap {
+  width: 230px;
+  height: 230px;
+  margin: 6px auto 12px;
+  border-radius: 8px;
+  overflow: hidden;
+  background:#eef5ff;
+  display:grid;
+  place-items:center;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06) inset;
+}
+.leader-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Name & Role */
+.leader-name {
+  margin: 8px 0 6px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 800;
+  color: #2b3f7e;
+}
+.leader-role {
+  margin: 0 0 10px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #3d4c7d;
+}
+
+/* Bio */
+.leader-bio {
+  margin: 0;
+  color: #273246;
+  font-size: 13px;
+  line-height: 1.8;
+  text-align: justify;
+}
+
+/* Hover elevation similar to reference */
+.leader-card:hover {
+  box-shadow: 0 14px 34px rgba(15, 35, 85, .18);
+  transform: translateY(-2px);
+  transition: box-shadow .25s ease, transform .25s ease;
+}
+
+@media (max-width: 1024px) {
+  .leader-grid { grid-template-columns: 1fr; gap: 18px; }
+  .leader-photo-wrap { width: 260px; height: 260px; }
+}
+
+/* === Team-style grid and cards for new Leadership layout === */
+.team-title {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  color: #192335;
+  /* text-transform: uppercase; */
+  text-align: center;
+}
+
+.team-section-title {
+  margin-top: 40px;
+  font-size: 36px;
+  /* text-transform: uppercase; */
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.team-grid {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.team-card {
+  display: inline-block;
+  width: 300px;
+  text-align: center;
+  position: relative;
+  font-family: Arial, sans-serif;
+}
+
+.card-image {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.card-image img {
+  width: 100%;
+  height: auto;
+  transition: transform 0.3s ease;
+}
+
+.card-image:hover img {
+  transform: scale(1.1);
+}
+
+.card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  transition: opacity 0.3s ease;
+}
+
+.card-image:hover .card-overlay { opacity: 1; }
+
+.card-overlay p {
+  margin-bottom: 10px;
+  font-size: 14px;
+  text-align: center;
+  color: #f9f9f9;
+}
+
+.card-info { margin-top: 1rem; }
+
+.specializations {
+  margin-top: 15px;
+  padding-left: 20px;
+  color: #333;
+  line-height: 1.6;
+}
+
+.specializations li { margin-bottom: 8px; }
+
+.read-more {
+  color: #facc15;
+  font-weight: bold;
+  background: transparent;
+  cursor: pointer;
+}
+
+.read-more:hover {
+  background: #facc15;
+  color: #1e3a8a;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  position: relative;
+  background: white;
+  padding: 20px;
+  width: 500px;
+  max-width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  border-radius: 10px;
+  text-align: left;
+}
+
+.modal-content::-webkit-scrollbar { width: 6px; }
+.modal-content::-webkit-scrollbar-thumb { background-color: #ccc; border-radius: 3px; }
+
+.modal-content h2 { color: #1e3a8a; }
+.modal-content p { color: #333; line-height: 1.6; }
+
+.modal-image {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  margin: 0 auto 20px;
+}
+
+.close-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 20px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #333;
+}
