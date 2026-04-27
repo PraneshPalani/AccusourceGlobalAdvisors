@@ -1,6 +1,6 @@
 // src/components/workmethod/WorkflowCard.jsx
 import React from "react";
-import "./workflowcard.css";
+import "./Workflowcard.css";
 
 const WorkflowCard = ({ icon, title, checklist = [] }) => {
   return (
